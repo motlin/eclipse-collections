@@ -1616,6 +1616,42 @@ public class OrderedHashMap<K, V>
     }
 
     @Override
+    public boolean anySatisfy(Predicate<? super V> predicate)
+    {
+        return this.detectIndex(predicate) != -1;
+    }
+
+    @Override
+    public <P> boolean anySatisfyWith(Predicate2<? super V, ? super P> predicate, P parameter)
+    {
+        return this.anySatisfy(Predicates.bind(predicate, parameter));
+    }
+
+    @Override
+    public boolean allSatisfy(Predicate<? super V> predicate)
+    {
+        return this.detectIndex(Predicates.not(predicate)) == -1;
+    }
+
+    @Override
+    public <P> boolean allSatisfyWith(Predicate2<? super V, ? super P> predicate, P parameter)
+    {
+        return this.allSatisfy(Predicates.bind(predicate, parameter));
+    }
+
+    @Override
+    public boolean noneSatisfy(Predicate<? super V> predicate)
+    {
+        return this.detectIndex(predicate) == -1;
+    }
+
+    @Override
+    public <P> boolean noneSatisfyWith(Predicate2<? super V, ? super P> predicate, P parameter)
+    {
+        return this.noneSatisfy(Predicates.bind(predicate, parameter));
+    }
+
+    @Override
     public Pair<K, V> detect(Predicate2<? super K, ? super V> predicate)
     {
         int count = 0;
