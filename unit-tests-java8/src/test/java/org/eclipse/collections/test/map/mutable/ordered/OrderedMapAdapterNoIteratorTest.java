@@ -15,6 +15,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -145,6 +146,38 @@ public class OrderedMapAdapterNoIteratorTest implements MutableOrderedMapNoItera
     {
         // TODO: Optimize containsNone() to avoid delegating to iterator().
         assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).containsNone(Lists.mutable.with(3)));
+    }
+
+    @Override
+    @Test
+    public void RichIterable_detect()
+    {
+        // TODO: Optimize detect() to avoid delegating to iterator().
+        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> true));
+    }
+
+    @Override
+    @Test
+    public void RichIterable_detectOptionalNull()
+    {
+        // TODO: Optimize detectOptional() to avoid delegating to iterator().
+        assertThrows(AssertionError.class, () -> this.newWith(1, null, 3).detectOptional(Objects::isNull));
+    }
+
+    @Override
+    @Test
+    public void RichIterable_minBy_maxBy()
+    {
+        // TODO: Optimize detect() to avoid delegating to iterator().
+        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> true));
+    }
+
+    @Override
+    @Test
+    public void RichIterable_minByOptional_maxByOptional()
+    {
+        // TODO: Optimize detect() to avoid delegating to iterator().
+        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> true));
     }
 
     @Override

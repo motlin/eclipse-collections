@@ -12,7 +12,6 @@ package org.eclipse.collections.test.map.mutable.ordered;
 
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Objects;
 
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.map.MutableOrderedMap;
@@ -154,38 +153,6 @@ public interface MutableOrderedMapNoIteratorTestCase extends MutableOrderedMapTe
     {
         // TODO: Optimize getLastOptional() to avoid delegating to iterator().
         assertThrows(AssertionError.class, () -> this.newWith(new Object[]{null}).getLastOptional());
-    }
-
-    @Override
-    @Test
-    default void RichIterable_detect()
-    {
-        // TODO: Optimize detect() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> true));
-    }
-
-    @Override
-    @Test
-    default void RichIterable_detectOptionalNull()
-    {
-        // TODO: Optimize detectOptional() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(1, null, 3).detectOptional(Objects::isNull));
-    }
-
-    @Override
-    @Test
-    default void RichIterable_minBy_maxBy()
-    {
-        // TODO: Optimize detect() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> true));
-    }
-
-    @Override
-    @Test
-    default void RichIterable_minByOptional_maxByOptional()
-    {
-        // TODO: Optimize detect() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> true));
     }
 
     @Override

@@ -1652,6 +1652,69 @@ public class OrderedHashMap<K, V>
     }
 
     @Override
+    public V detect(Predicate<? super V> predicate)
+    {
+        int count = 0;
+        for (int i = 0; count < this.size; i += 2)
+        {
+            if (isNonSentinel(this.orderedKeyValues[i]))
+            {
+                V value = (V) this.orderedKeyValues[i + 1];
+                if (predicate.accept(value))
+                {
+                    return value;
+                }
+                count++;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public <P> V detectWith(Predicate2<? super V, ? super P> predicate, P parameter)
+    {
+        return this.detect(Predicates.bind(predicate, parameter));
+    }
+
+    @Override
+    public Optional<V> detectOptional(Predicate<? super V> predicate)
+    {
+        int count = 0;
+        for (int i = 0; count < this.size; i += 2)
+        {
+            if (isNonSentinel(this.orderedKeyValues[i]))
+            {
+                V value = (V) this.orderedKeyValues[i + 1];
+                if (predicate.accept(value))
+                {
+                    return Optional.of(value);
+                }
+                count++;
+            }
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public <P> Optional<V> detectWithOptional(Predicate2<? super V, ? super P> predicate, P parameter)
+    {
+        return this.detectOptional(Predicates.bind(predicate, parameter));
+    }
+
+    @Override
+    public V detectIfNone(Predicate<? super V> predicate, Function0<? extends V> function)
+    {
+        V result = this.detect(predicate);
+        return result == null ? function.value() : result;
+    }
+
+    @Override
+    public <P> V detectWithIfNone(Predicate2<? super V, ? super P> predicate, P parameter, Function0<? extends V> function)
+    {
+        return this.detectIfNone(Predicates.bind(predicate, parameter), function);
+    }
+
+    @Override
     public Pair<K, V> detect(Predicate2<? super K, ? super V> predicate)
     {
         int count = 0;
