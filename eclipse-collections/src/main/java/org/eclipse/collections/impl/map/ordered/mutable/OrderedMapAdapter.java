@@ -246,6 +246,14 @@ public class OrderedMapAdapter<K, V>
     }
 
     @Override
+    public V getLast()
+    {
+        V[] result = (V[]) new Object[1];
+        this.forEachValue(each -> result[0] = each);
+        return result[0];
+    }
+
+    @Override
     public MutableOrderedMap<K, V> take(int count)
     {
         if (count < 0)
