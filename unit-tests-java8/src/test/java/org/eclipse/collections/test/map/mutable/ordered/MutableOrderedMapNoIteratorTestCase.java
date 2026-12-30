@@ -192,12 +192,4 @@ public interface MutableOrderedMapNoIteratorTestCase extends MutableOrderedMapTe
         // TODO: Optimize detect() to avoid delegating to iterator().
         assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> true));
     }
-
-    @Override
-    @Test
-    default void RichIterable_getOnly()
-    {
-        // TODO: Optimize getOnly() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3).getOnly());
-    }
 }

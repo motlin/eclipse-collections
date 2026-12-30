@@ -155,6 +155,14 @@ public class OrderedMapAdapterNoIteratorTest implements MutableOrderedMapNoItera
 
     @Override
     @Test
+    public void RichIterable_getOnly()
+    {
+        // TODO: Optimize getOnly() to avoid delegating to iterator().
+        assertThrows(AssertionError.class, () -> this.newWith(3).getOnly());
+    }
+
+    @Override
+    @Test
     public void InternalIterable_forEachWith()
     {
         // TODO: Optimize forEachWith() to avoid delegating to iterator().

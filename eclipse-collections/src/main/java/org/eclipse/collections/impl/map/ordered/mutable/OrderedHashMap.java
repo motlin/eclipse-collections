@@ -1089,6 +1089,17 @@ public class OrderedHashMap<K, V>
     }
 
     @Override
+    public V getOnly()
+    {
+        if (this.size == 1)
+        {
+            return this.getFirst();
+        }
+
+        throw new IllegalStateException("Size must be 1 but was " + this.size);
+    }
+
+    @Override
     public MutableOrderedMap<K, V> take(int count)
     {
         if (count < 0)
