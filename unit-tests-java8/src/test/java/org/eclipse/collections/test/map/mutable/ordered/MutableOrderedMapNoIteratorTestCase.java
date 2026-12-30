@@ -118,14 +118,6 @@ public interface MutableOrderedMapNoIteratorTestCase extends MutableOrderedMapTe
 
     @Override
     @Test
-    default void MapIterable_keysView_valuesView_keyValuesView()
-    {
-        // TODO: Optimize valuesView() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).valuesView().toBag());
-    }
-
-    @Override
-    @Test
     default void OrderedIterable_getFirstOptional()
     {
         // TODO: Optimize getFirstOptional() to avoid delegating to iterator().

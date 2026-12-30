@@ -485,7 +485,8 @@ public final class IterableIterate
      */
     public static <T> void forEachWithIndex(Iterable<T> iterable, ObjectIntProcedure<? super T> objectIntProcedure)
     {
-        IteratorIterate.forEachWithIndex(iterable.iterator(), objectIntProcedure);
+        int[] index = {0};
+        Iterate.forEach(iterable, each -> objectIntProcedure.value(each, index[0]++));
     }
 
     /**
@@ -797,7 +798,7 @@ public final class IterableIterate
             Procedure2<? super T, ? super P> procedure,
             P parameter)
     {
-        IteratorIterate.forEachWith(iterable.iterator(), procedure, parameter);
+        Iterate.forEach(iterable, each -> procedure.value(each, parameter));
     }
 
     /**
