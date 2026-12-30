@@ -126,38 +126,6 @@ public interface MutableOrderedMapNoIteratorTestCase extends MutableOrderedMapTe
 
     @Override
     @Test
-    default void OrderedIterable_getFirstOptional()
-    {
-        // TODO: Optimize getFirstOptional() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).getFirstOptional());
-    }
-
-    @Override
-    @Test
-    default void OrderedIterable_getFirstOptional_null_element()
-    {
-        // TODO: Optimize getFirstOptional() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(new Object[]{null}).getFirstOptional());
-    }
-
-    @Override
-    @Test
-    default void OrderedIterable_getLastOptional()
-    {
-        // TODO: Optimize getLastOptional() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).getLastOptional());
-    }
-
-    @Override
-    @Test
-    default void OrderedIterable_getLastOptional_null_element()
-    {
-        // TODO: Optimize getLastOptional() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(new Object[]{null}).getLastOptional());
-    }
-
-    @Override
-    @Test
     default void RichIterable_anySatisfy_allSatisfy_noneSatisfy()
     {
         // TODO: Optimize anySatisfy(), allSatisfy(), and noneSatisfy() to avoid delegating to iterator().
@@ -223,39 +191,6 @@ public interface MutableOrderedMapNoIteratorTestCase extends MutableOrderedMapTe
     {
         // TODO: Optimize detect() to avoid delegating to iterator().
         assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> true));
-    }
-
-    @Override
-    @Test
-    default void RichIterable_getFirst()
-    {
-        // TODO: Optimize getFirst() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).getFirst());
-    }
-
-    @Override
-    @Test
-    default void RichIterable_getLast()
-    {
-        // TODO: Optimize getLast() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).getLast());
-    }
-
-    @Override
-    @Test
-    default void RichIterable_getLast_empty_null()
-    {
-        // TODO: Optimize getLast() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith().getLast());
-    }
-
-    @Override
-    @Test
-    default void RichIterable_getFirst_and_getLast()
-    {
-        // TODO: Optimize getFirst() and getLast() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).getFirst());
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).getLast());
     }
 
     @Override

@@ -1067,6 +1067,28 @@ public class OrderedHashMap<K, V>
     }
 
     @Override
+    public V getFirst()
+    {
+        if (this.size == 0)
+        {
+            return null;
+        }
+        int i = 0;
+        while (!isNonSentinel(this.orderedKeyValues[i]))
+        {
+            i += 2;
+        }
+        return (V) this.orderedKeyValues[i + 1];
+    }
+
+    @Override
+    public V getLast()
+    {
+        // Trailing removed entries are always reclaimed, so the last occupied entry is live.
+        return this.size == 0 ? null : (V) this.orderedKeyValues[(this.orderedKeyValuesOccupied << 1) - 1];
+    }
+
+    @Override
     public MutableOrderedMap<K, V> take(int count)
     {
         if (count < 0)
