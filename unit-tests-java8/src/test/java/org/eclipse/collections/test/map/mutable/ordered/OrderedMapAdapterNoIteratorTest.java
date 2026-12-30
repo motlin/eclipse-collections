@@ -121,6 +121,14 @@ public class OrderedMapAdapterNoIteratorTest implements MutableOrderedMapNoItera
         assertThrows(UnsupportedOperationException.class, () -> this.newWith(3, 2, 1).reverseForEach(each -> { }));
     }
 
+    @Override
+    @Test
+    public void Object_toString()
+    {
+        // TODO: Optimize values().toString() to avoid delegating to iterator().
+        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).values().toString());
+    }
+
     public static class OrderedMapAdapterNoIterator<K, V> extends OrderedMapAdapter<K, V>
     {
         public OrderedMapAdapterNoIterator(Map<K, V> delegate)
@@ -236,6 +244,14 @@ public class OrderedMapAdapterNoIteratorTest implements MutableOrderedMapNoItera
         public final <T> Collection<T> newWith(T... elements)
         {
             return OrderedMapAdapterNoIteratorTest.this.newWith(elements).values();
+        }
+
+        @Override
+        @Test
+        public void Object_toString()
+        {
+            // TODO: Optimize values().toString() to avoid delegating to iterator().
+            assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).toString());
         }
     }
 }

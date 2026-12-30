@@ -83,6 +83,7 @@ import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.block.factory.Functions;
 import org.eclipse.collections.impl.block.factory.Predicates;
 import org.eclipse.collections.impl.block.factory.PrimitiveFunctions;
+import org.eclipse.collections.impl.block.procedure.AppendStringWithSelfProcedure;
 import org.eclipse.collections.impl.block.procedure.PartitionPredicate2Procedure;
 import org.eclipse.collections.impl.block.procedure.PartitionProcedure;
 import org.eclipse.collections.impl.block.procedure.SelectInstancesOfProcedure;
@@ -1052,6 +1053,14 @@ public class OrderedHashMap<K, V>
         public void clear()
         {
             OrderedHashMap.this.clear();
+        }
+
+        @Override
+        public String toString()
+        {
+            StringBuilder stringBuilder = new StringBuilder("[");
+            OrderedHashMap.this.forEachValue(new AppendStringWithSelfProcedure<>(stringBuilder, ", ", this, "(this Collection)"));
+            return stringBuilder.append(']').toString();
         }
     }
 
